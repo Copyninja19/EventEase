@@ -1,0 +1,2 @@
+import mongoose from 'mongoose';
+const schema=new mongoose.Schema({user:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true},event:{type:mongoose.Schema.Types.ObjectId,ref:'Event',required:true},registrationDate:{type:Date,default:Date.now},status:{type:String,enum:['registered','cancelled'],default:'registered'}},{timestamps:true}); schema.index({user:1,event:1},{unique:true}); export default mongoose.model('Registration',schema);

@@ -1,0 +1,1 @@
+import {Router} from 'express'; import {register,login,logout,me,updateProfile,registerRules,loginRules} from '../controllers/auth.js'; import {protect} from '../middleware/auth.js'; const r=Router();r.post('/register',registerRules,register);r.post('/login',loginRules,login);r.post('/logout',logout);r.get('/me',protect,me);r.put('/me',protect,updateProfile);export default r;
